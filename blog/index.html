@@ -1,0 +1,37 @@
+---
+layout: default
+title: "The Otterlight journal | Calm dental notes from Burlington"
+description: "Plain-language notes from the Otterlight team: coming back after years away, kids' first visits, reading an estimate, same-day crowns, flossing and night guards."
+---
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">The journal</p>
+      <h1>Notes from the chair, <span class="hl">in plain words.</span></h1>
+      <p class="lede">Short, honest answers to the questions patients ask us most, written by the people in the room. Never a sales pitch.</p>
+    </div>
+  </section>
+
+  <section class="section no-top" aria-label="Latest posts">
+    <div class="wrap">
+      <div class="post-list">
+        {% for post in paginator.posts %}
+          <article class="post-card reveal">
+            <img class="post-card__img" src="{{ '/assets/' | append: post.cover | relative_url }}" alt="{{ post.alt | escape }}" width="1200" height="750" loading="lazy">
+            <div class="post-card__body">
+              <p class="post-card__meta"><span class="chip">From the chair</span></p>
+              <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+              <p class="post-card__excerpt">{{ post.description | escape }}</p>
+              <p class="post-card__by"><span class="avatar avatar--apricot" aria-hidden="true">OL</span><span><b>The Otterlight team</b>{{ post.date | date: "%B %-d, %Y" }}</span></p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <nav class="pagination" aria-label="Blog pages">
+        {% if paginator.previous_page_path %}<a class="pagination__step" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer</a>{% endif %}
+        {% if paginator.next_page_path %}<a class="pagination__step" href="{{ paginator.next_page_path | relative_url }}">Older &rarr;</a>{% endif %}
+      </nav>
+    </div>
+  </section>
+</main>
