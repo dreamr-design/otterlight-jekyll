@@ -19,6 +19,8 @@ exclude:
   - README.md
   - LICENSE.md
   - DESIGN.md
+  - AGENTS.md
+  - CLAUDE.md
   - netlify.toml
   - Gemfile
   - Gemfile.lock
